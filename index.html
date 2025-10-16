@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RecipeVision — Hybrid AI Recipe Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+  <header class="topbar">
+    <h1>RecipeVision</h1>
+    <div class="controls">
+      <label class="switch"><input id="useAi" type="checkbox"><span class="slider"></span></label>
+      <span class="small">Use AI</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <h2>What do you have in your fridge?</h2>
+      <textarea id="ingredients" placeholder="e.g. chicken, garlic, tomato, rice"></textarea>
+      <div class="row">
+        <button id="generateBtn" class="btn primary">Generate Recipe</button>
+        <button id="randomBtn" class="btn">Random Recipe</button>
+        <button id="copyBtn" class="btn">Copy</button>
+      </div>
+
+      <div id="status" class="status hidden">Ready</div>
+
+      <section class="recipeCard hidden" id="recipeCard">
+        <h3 id="recipeTitle">Recipe title</h3>
+        <img id="recipeImg" alt="Dish image" />
+        <pre id="recipeContent"></pre>
+      </section>
+    </section>
+
+    <aside class="right">
+      <h3>Tips</h3>
+      <ul>
+        <li>Toggle <strong>Use AI</strong> to call your OpenAI-powered Netlify Function (you must set <code>OPENAI_API_KEY</code> in Netlify).</li>
+        <li>If no API key is set, RecipeVision will fall back to offline recipes.</li>
+        <li>Deploy to GitHub → Netlify. See README for step-by-step.</li>
+      </ul>
+      <h3>Image</h3>
+      <p>Optional dish image displayed when available.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>RecipeVision — Hybrid AI + Offline. Built for Netlify.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
